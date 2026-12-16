@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Galerija | Jasha Brewing</title>
+  <link rel="icon" href="slike/logo.webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/prikaz.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="okvir">
+      <a class="logo" href="index.html"><img src="slike/logo.webp" alt="Jasha Brewing – domov"></a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html">Domov</a>
+        <a href="o-nas.html">O nas</a>
+        <a href="ponudba.html">Ponudba</a>
+        <a href="galerija.html" aria-current="page">Galerija</a>
+        <a href="dogodki.html">Dogodki</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+      <a class="gumb" href="rezervacija.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/></svg> Rezervacija</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="okvir vsebina">
+      <h1 class="naslov">Galerija</h1>
+      <div class="galerija">
+        <button class="slika" popovertarget="foto-pogled-s-pulta" aria-label="Povečaj fotografijo – Pogled s točilnega pulta na mize in zaslone">
+          <img class="format-siroka" src="slike/pogled-s-pulta.webp" alt="Pogled s točilnega pulta na mize in zaslone">
+        </button>
+        <div popover id="foto-pogled-s-pulta">
+          <img src="slike/pogled-s-pulta.webp" alt="Pogled s točilnega pulta na mize in zaslone" loading="lazy">
+          <div class="podpis">Pogled s točilnega pulta na mize in zaslone
+            <button aria-label="Zapri fotografijo" popovertarget="foto-pogled-s-pulta" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-burgerja-na-mizi" aria-label="Povečaj fotografijo – Burgerja s krompirčkom in omako na leseni mizi">
+          <img class="format-1-35" src="slike/burgerja-na-mizi.webp" alt="Burgerja s krompirčkom in omako na leseni mizi">
+        </button>
+        <div popover id="foto-burgerja-na-mizi">
+          <img src="slike/burgerja-na-mizi.webp" alt="Burgerja s krompirčkom in omako na leseni mizi" loading="lazy">
+          <div class="podpis">Burgerja s krompirčkom in omako na leseni mizi
+            <button aria-label="Zapri fotografijo" popovertarget="foto-burgerja-na-mizi" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-tabla" aria-label="Povečaj fotografijo – Tabla s hišnimi pivi">
+          <span class="tabla-piv">
+            <img src="slike/tabla-piv.webp" alt="Na tabli so s kredo napisana imena piv Meduza, Vrag, Trol in Kokout.">
+          </span>
+        </button>
+        <div popover id="foto-tabla">
+          <div class="tabla-piv">
+            <img src="slike/tabla-piv.webp" alt="Na tabli so s kredo napisana imena piv Meduza, Vrag, Trol in Kokout." loading="lazy">
+          </div>
+          <div class="podpis">Tabla s hišnimi pivi
+            <button aria-label="Zapri fotografijo" popovertarget="foto-tabla" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-fingersi-z-limono" aria-label="Povečaj fotografijo – Piščančji fingersi s krompirčkom, omako in limono">
+          <img class="format-4-5" src="slike/fingersi-z-limono.webp" alt="Piščančji fingersi s krompirčkom, omako in limono">
+        </button>
+        <div popover id="foto-fingersi-z-limono">
+          <img src="slike/fingersi-z-limono.webp" alt="Piščančji fingersi s krompirčkom, omako in limono" loading="lazy">
+          <div class="podpis">Piščančji fingersi s krompirčkom, omako in limono
+            <button aria-label="Zapri fotografijo" popovertarget="foto-fingersi-z-limono" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-kozarec" aria-label="Povečaj fotografijo – Hišno pivo ob točilni pipi">
+          <img class="format-4-5" src="slike/kozarec.webp" alt="Hišno pivo ob točilni pipi">
+        </button>
+        <div popover id="foto-kozarec">
+          <img src="slike/kozarec.webp" alt="Hišno pivo ob točilni pipi" loading="lazy">
+          <div class="podpis">Hišno pivo ob točilni pipi
+            <button aria-label="Zapri fotografijo" popovertarget="foto-kozarec" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-burgerji" aria-label="Povečaj fotografijo – Burgerji in krompirček">
+          <img class="format-1-25" src="slike/burgerji.webp" alt="Burgerji in krompirček">
+        </button>
+        <div popover id="foto-burgerji">
+          <img src="slike/burgerji.webp" alt="Burgerji in krompirček" loading="lazy">
+          <div class="podpis">Burgerji in krompirček
+            <button aria-label="Zapri fotografijo" popovertarget="foto-burgerji" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-steklenica" aria-label="Povečaj fotografijo – Ilustracija na pivski steklenici">
+          <img class="format-1-35" src="slike/steklenica.webp" alt="Ilustracija na pivski steklenici">
+        </button>
+        <div popover id="foto-steklenica">
+          <img src="slike/steklenica.webp" alt="Ilustracija na pivski steklenici" loading="lazy">
+          <div class="podpis">Ilustracija na pivski steklenici
+            <button aria-label="Zapri fotografijo" popovertarget="foto-steklenica" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-smasher" aria-label="Povečaj fotografijo – Smasher s krompirčkom">
+          <img class="format-1-5" src="slike/smasher.webp" alt="Smasher s krompirčkom">
+        </button>
+        <div popover id="foto-smasher">
+          <img src="slike/smasher.webp" alt="Smasher s krompirčkom" loading="lazy">
+          <div class="podpis">Smasher s krompirčkom
+            <button aria-label="Zapri fotografijo" popovertarget="foto-smasher" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-majice" aria-label="Povečaj fotografijo – Majice Jasha Brewing nad sedežno garnituro">
+          <img class="format-pokoncna" src="slike/majice.webp" alt="Majice Jasha Brewing nad sedežno garnituro">
+        </button>
+        <div popover id="foto-majice">
+          <img src="slike/majice.webp" alt="Majice Jasha Brewing nad sedežno garnituro" loading="lazy">
+          <div class="podpis">Majice Jasha Brewing nad sedežno garnituro
+            <button aria-label="Zapri fotografijo" popovertarget="foto-majice" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-kozarci" aria-label="Povečaj fotografijo – Kozarci z logotipom Jasha Brewing">
+          <img class="format-1-15" src="slike/kozarci.webp" alt="Kozarci z logotipom Jasha Brewing">
+        </button>
+        <div popover id="foto-kozarci">
+          <img src="slike/kozarci.webp" alt="Kozarci z logotipom Jasha Brewing" loading="lazy">
+          <div class="podpis">Kozarci z logotipom Jasha Brewing
+            <button aria-label="Zapri fotografijo" popovertarget="foto-kozarci" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-burgerja-za-dva" aria-label="Povečaj fotografijo – Burgerja s krompirčkom in omako">
+          <img class="format-pokoncna" src="slike/burgerja-za-dva.webp" alt="Burgerja s krompirčkom in omako">
+        </button>
+        <div popover id="foto-burgerja-za-dva">
+          <img src="slike/burgerja-za-dva.webp" alt="Burgerja s krompirčkom in omako" loading="lazy">
+          <div class="podpis">Burgerja s krompirčkom in omako
+            <button aria-label="Zapri fotografijo" popovertarget="foto-burgerja-za-dva" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-ekipa" aria-label="Povečaj fotografijo – Ekipa za točilnim pultom">
+          <img class="format-1-35" src="slike/ekipa.webp" alt="Ekipa za točilnim pultom">
+        </button>
+        <div popover id="foto-ekipa">
+          <img src="slike/ekipa.webp" alt="Ekipa za točilnim pultom" loading="lazy">
+          <div class="podpis">Ekipa za točilnim pultom
+            <button aria-label="Zapri fotografijo" popovertarget="foto-ekipa" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-picek" aria-label="Povečaj fotografijo – Solata Friški picek">
+          <img class="format-1-4" src="slike/picek.webp" alt="Solata Friški picek">
+        </button>
+        <div popover id="foto-picek">
+          <img src="slike/picek.webp" alt="Solata Friški picek" loading="lazy">
+          <div class="podpis">Solata Friški picek
+            <button aria-label="Zapri fotografijo" popovertarget="foto-picek" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-rocice" aria-label="Povečaj fotografijo – Hišna piva na pipah">
+          <img class="format-1-25" src="slike/rocice.webp" alt="Hišna piva na pipah">
+        </button>
+        <div popover id="foto-rocice">
+          <img src="slike/rocice.webp" alt="Hišna piva na pipah" loading="lazy">
+          <div class="podpis">Hišna piva na pipah
+            <button aria-label="Zapri fotografijo" popovertarget="foto-rocice" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-odprtje" aria-label="Povečaj fotografijo – Druženje ob odprtju pivnice">
+          <img class="format-1-2" src="slike/odprtje.webp" alt="Druženje ob odprtju pivnice">
+        </button>
+        <div popover id="foto-odprtje">
+          <img src="slike/odprtje.webp" alt="Druženje ob odprtju pivnice" loading="lazy">
+          <div class="podpis">Druženje ob odprtju pivnice
+            <button aria-label="Zapri fotografijo" popovertarget="foto-odprtje" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-visoke-mize" aria-label="Povečaj fotografijo – Visoke mize ob oknih pivnice">
+          <img class="format-pokoncna" src="slike/visoke-mize.webp" alt="Visoke mize ob oknih pivnice">
+        </button>
+        <div popover id="foto-visoke-mize">
+          <img src="slike/visoke-mize.webp" alt="Visoke mize ob oknih pivnice" loading="lazy">
+          <div class="podpis">Visoke mize ob oknih pivnice
+            <button aria-label="Zapri fotografijo" popovertarget="foto-visoke-mize" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-pipe" aria-label="Povečaj fotografijo – Oznake piv na točilnih pipah">
+          <img class="format-1-6" src="slike/pipe.webp" alt="Oznake piv na točilnih pipah">
+        </button>
+        <div popover id="foto-pipe">
+          <img src="slike/pipe.webp" alt="Oznake piv na točilnih pipah" loading="lazy">
+          <div class="podpis">Oznake piv na točilnih pipah
+            <button aria-label="Zapri fotografijo" popovertarget="foto-pipe" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-pivska-klobasa" aria-label="Povečaj fotografijo – Pivska klobasa s kruhom, solato in okisano čebulo">
+          <img class="format-4-5" src="slike/pivska-klobasa.webp" alt="Pivska klobasa s kruhom, solato in okisano čebulo">
+        </button>
+        <div popover id="foto-pivska-klobasa">
+          <img src="slike/pivska-klobasa.webp" alt="Pivska klobasa s kruhom, solato in okisano čebulo" loading="lazy">
+          <div class="podpis">Pivska klobasa s kruhom, solato in okisano čebulo
+            <button aria-label="Zapri fotografijo" popovertarget="foto-pivska-klobasa" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-tocenje" aria-label="Povečaj fotografijo – Točenje piva">
+          <img class="format-4-5" src="slike/tocenje.webp" alt="Točenje piva">
+        </button>
+        <div popover id="foto-tocenje">
+          <img src="slike/tocenje.webp" alt="Točenje piva" loading="lazy">
+          <div class="podpis">Točenje piva
+            <button aria-label="Zapri fotografijo" popovertarget="foto-tocenje" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-vhod" aria-label="Povečaj fotografijo – Pred vhodom v pivnico ob odprtju">
+          <img class="format-1-25" src="slike/vhod.webp" alt="Pred vhodom v pivnico ob odprtju">
+        </button>
+        <div popover id="foto-vhod">
+          <img src="slike/vhod.webp" alt="Pred vhodom v pivnico ob odprtju" loading="lazy">
+          <div class="podpis">Pred vhodom v pivnico ob odprtju
+            <button aria-label="Zapri fotografijo" popovertarget="foto-vhod" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-trakci" aria-label="Povečaj fotografijo – Fingersi s krompirčkom">
+          <img class="format-1-5" src="slike/trakci.webp" alt="Fingersi s krompirčkom">
+        </button>
+        <div popover id="foto-trakci">
+          <img src="slike/trakci.webp" alt="Fingersi s krompirčkom" loading="lazy">
+          <div class="podpis">Fingersi s krompirčkom
+            <button aria-label="Zapri fotografijo" popovertarget="foto-trakci" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-sank" aria-label="Povečaj fotografijo – Pogled na točilni pult v Jasha Brewing">
+          <img class="format-1-45" src="slike/sank.webp" alt="Pogled na točilni pult v Jasha Brewing">
+        </button>
+        <div popover id="foto-sank">
+          <img src="slike/sank.webp" alt="Pogled na točilni pult v Jasha Brewing" loading="lazy">
+          <div class="podpis">Pogled na točilni pult v Jasha Brewing
+            <button aria-label="Zapri fotografijo" popovertarget="foto-sank" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-pivo-pred-napisom" aria-label="Povečaj fotografijo – Kozarec svetlega piva pred napisom Jasha Brewing">
+          <img src="slike/pivo-pred-napisom.webp" alt="Kozarec svetlega piva pred napisom Jasha Brewing">
+        </button>
+        <div popover id="foto-pivo-pred-napisom">
+          <img src="slike/pivo-pred-napisom.webp" alt="Kozarec svetlega piva pred napisom Jasha Brewing" loading="lazy">
+          <div class="podpis">Kozarec svetlega piva pred napisom Jasha Brewing
+            <button aria-label="Zapri fotografijo" popovertarget="foto-pivo-pred-napisom" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-sirov-preliv" aria-label="Povečaj fotografijo – Burger s sirovim prelivom in krompirčkom">
+          <img class="format-lezeca" src="slike/sirov-preliv.webp" alt="Burger s sirovim prelivom in krompirčkom">
+        </button>
+        <div popover id="foto-sirov-preliv">
+          <img src="slike/sirov-preliv.webp" alt="Burger s sirovim prelivom in krompirčkom" loading="lazy">
+          <div class="podpis">Burger s sirovim prelivom in krompirčkom
+            <button aria-label="Zapri fotografijo" popovertarget="foto-sirov-preliv" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-police" aria-label="Povečaj fotografijo – Lesene police nad točilnim pultom">
+          <img class="format-1-45" src="slike/police.webp" alt="Lesene police nad točilnim pultom">
+        </button>
+        <div popover id="foto-police">
+          <img src="slike/police.webp" alt="Lesene police nad točilnim pultom" loading="lazy">
+          <div class="podpis">Lesene police nad točilnim pultom
+            <button aria-label="Zapri fotografijo" popovertarget="foto-police" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-sport" aria-label="Povečaj fotografijo – Športni prenosi v pivnici">
+          <img class="format-pokoncna" src="slike/sport.webp" alt="Športni prenosi v pivnici">
+        </button>
+        <div popover id="foto-sport">
+          <img src="slike/sport.webp" alt="Športni prenosi v pivnici" loading="lazy">
+          <div class="podpis">Športni prenosi v pivnici
+            <button aria-label="Zapri fotografijo" popovertarget="foto-sport" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-pivo-pri-pultu" aria-label="Povečaj fotografijo – Sveže natočeno pivo ob točilnem pultu">
+          <img class="format-pokoncna" src="slike/pivo-pri-pultu.webp" alt="Sveže natočeno pivo ob točilnem pultu">
+        </button>
+        <div popover id="foto-pivo-pri-pultu">
+          <img src="slike/pivo-pri-pultu.webp" alt="Sveže natočeno pivo ob točilnem pultu" loading="lazy">
+          <div class="podpis">Sveže natočeno pivo ob točilnem pultu
+            <button aria-label="Zapri fotografijo" popovertarget="foto-pivo-pri-pultu" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-kokout" aria-label="Povečaj fotografijo – Kokout s piščancem">
+          <img class="format-1-25" src="slike/kokout.webp" alt="Kokout s piščancem">
+        </button>
+        <div popover id="foto-kokout">
+          <img src="slike/kokout.webp" alt="Kokout s piščancem" loading="lazy">
+          <div class="podpis">Kokout s piščancem
+            <button aria-label="Zapri fotografijo" popovertarget="foto-kokout" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+        <button class="slika" popovertarget="foto-stiri-piva" aria-label="Povečaj fotografijo – Degustacija štirih piv">
+          <img class="format-siroka" src="slike/degustacija.webp" alt="Štirje kozarci piva od svetlega do temnega na leseni deski">
+        </button>
+        <div popover id="foto-stiri-piva">
+          <img src="slike/degustacija.webp" alt="Štirje kozarci piva od svetlega do temnega na leseni deski" loading="lazy">
+          <div class="podpis">Degustacija štirih piv
+            <button aria-label="Zapri fotografijo" popovertarget="foto-stiri-piva" popovertargetaction="hide">×</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="okvir">
+      <div class="stiki">
+        <a href="kontakt.html#lokacija"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9.5a8 8 0 1 1 16 0C20 14 12 22 12 22ZM15 9.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Plese 2, Murska Sobota</a>
+        <a href="tel:+38641922666"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h-2A2 2 0 0 0 2.6 5C3 13 11 21 19 21.4a2 2 0 0 0 2-2v-3a1 1 0 0 0-.8-1l-4.3-1-2.2 2a16 16 0 0 1-6-6l2-2.2-1.6-4A1.7 1.7 0 0 0 6.5 3Z"/></svg> 041 922 666</a>
+        <a href="mailto:info@jashabrewing.com"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM3 6l9 7 9-7"/></svg> info@jashabrewing.com</a>
+      </div>
+      <div class="omrezja">
+        <a href="https://www.facebook.com/JashaBrewing/" aria-label="Facebook"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM13 21v-8h3l.5-3H13V8q0-2 3.2-1.6M10 13h3M10 10h3"/></svg></a>
+        <a href="https://www.instagram.com/jashabrewing/" aria-label="Instagram"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17.5 6.5h.1"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
