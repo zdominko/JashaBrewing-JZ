@@ -1,0 +1,320 @@
+% Naloga 7 – Jasha Brewing JZ
+% Overleaf: pdfLaTeX, prevedi vsaj dvakrat (kazalo in sklici).
+% Posnetke zaslona naložita v mapo posnetki/ z imeni, navedenimi
+% ob posameznih mestih za slike (PNG, JPG, JPEG ali PDF).
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[slovene]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlist[itemize]{topsep=3pt,itemsep=2pt}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt}
+\lstset{basicstyle=\small\ttfamily,breaklines=true,columns=fullflexible,
+  frame=single,showstringspaces=false,aboveskip=7pt,belowskip=7pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\repo}{\url{https://github.com/zdominko/JashaBrewing-JZ}}
+\newcommand{\stran}{\url{https://zdominko.github.io/JashaBrewing-JZ/}}
+% Slika se vključi samodejno, ko dodata datoteko z ustreznim imenom.
+\newcommand{\vstaviSlJPG}[1]{%
+  \IfFileExists{posnetki/#1.jpg}{\includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{posnetki/#1.jpg}}{%
+  \IfFileExists{posnetki/#1.jpeg}{\includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{posnetki/#1.jpeg}}{%
+  \IfFileExists{posnetki/#1.pdf}{\includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{posnetki/#1.pdf}}{%
+    \fbox{\parbox[c][.34\textheight][c]{.93\linewidth}{\centering
+      \textbf{Mesto za posnetek zaslona}\\[0.8em]
+      Dodaj datoteko:\\[0.5em]
+      \texttt{posnetki/#1.png}\\[0.4em]
+      \small (ali .jpg, .jpeg, .pdf)}}}}}}
+\newcommand{\posnetek}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{posnetki/#1.png}{\includegraphics[width=\linewidth,height=.60\textheight,keepaspectratio]{posnetki/#1.png}}{\vstaviSlJPG{#1}}
+    \caption{#2}
+    \label{#3}
+  \end{figure}
+}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.1cm}
+{\large Univerza v Mariboru\par}
+{\large Fakulteta za elektrotehniko, računalništvo in informatiko\par}
+\vspace{3.0cm}
+{\Large Naloga 7 -- Razvoj spletne aplikacije\par}
+\vspace{1.15cm}
+{\Huge\bfseries Jasha Brewing JZ\par}
+\vspace{0.65cm}
+{\LARGE Dokumentacija spletne strani\par}
+\vspace{3.0cm}
+{\large\bfseries Člani skupine:\par}
+\vspace{0.35cm}
+{\large Žiga Dominko\par}
+{\large Jakob Šiftar\par}
+\vfill
+{\large Študijski program: ITK VS\par}
+{\large Študijsko leto: 2026/2027\par}
+\vspace{1.1cm}
+{\large Maribor, december 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\clearpage
+
+\section{Uvod}
+Namen projekta je izdelava predstavitvene spletne strani gostinskega lokala Jasha Brewing v Murski Soboti. Spletna stran obiskovalcem na enem mestu omogoča dostop do informacij o ponudbi hrane in pijače, cenah, dogodkih, galeriji, lokaciji, odpiralnem času in kontaktnih podatkih.
+
+Pri izdelavi sva izhajala iz analize podobnih rešitev, seznama funkcionalnosti in žičnih modelov iz prejšnje naloge. Žičnim modelom sledijo skupna glava z navigacijo, predstavitveni del domače strani, razdelitev ponudbe v tri osnovne kategorije, galerija fotografij in noga s kontaktnimi podatki ter povezavami na družbena omrežja.
+
+Izdelala sva statično spletno mesto z devetimi medsebojno povezanimi HTML stranmi. Za prikaz in oblikovanje uporabljava HTML in CSS, za posamezne interaktivne elemente pa JavaScript in vgrajene možnosti sodobnega brskalnika. Spletno mesto ne uporablja podatkovne baze ali lastnega strežniškega zaledja.
+
+\section{Tehnični opis}
+\subsection{Struktura projekta}
+Izvorna koda je organizirana v ločene HTML datoteke in mape z oblikovanjem, skriptami, slikami ter pisavami. V repozitoriju so predvidene tudi datoteke za objavo in dokumentacijo.
+
+\begin{lstlisting}
+JashaBrewing-JZ/
+|-- index.html
+|-- o-nas.html
+|-- ponudba.html
+|-- piva.html
+|-- pijace.html
+|-- galerija.html
+|-- dogodki.html
+|-- kontakt.html
+|-- rezervacija.html
+|-- css/
+|   `-- style.css
+|-- js/
+|   `-- prikaz.js
+|-- slike/
+|-- pisave/
+|-- .github/
+|   `-- workflows/
+|       `-- pages.yml
+|-- .gitignore
+|-- README.md
+|-- FUNKCIONALNOSTI.md
+`-- dokumentacija/
+    |-- JashaBrewing_Naloga7.tex
+    |-- JashaBrewing_Naloga7.pdf
+    `-- posnetki/
+\end{lstlisting}
+
+Mapa \texttt{dokumentacija/} prikazuje predlagano končno ureditev dokumentacije in posnetkov zaslona. Posamezne pomožne datoteke iz prejšnjih nalog lahko ostanejo v repozitoriju.
+
+\begin{table}[H]
+\centering
+\caption{Namen pomembnejših datotek in map}
+\begin{tabularx}{\linewidth}{@{}p{.37\linewidth}Y@{}}
+\toprule
+\textbf{Datoteka ali mapa} & \textbf{Namen} \\
+\midrule
+\texttt{*.html} & Vsebina, struktura in povezave vseh devetih strani. \\
+\texttt{css/style.css} & Skupno oblikovanje, postavitve, barve, animacije in prilagodljivost zaslonom. \\
+\texttt{js/prikaz.js} & Postopen prikaz elementov, vizualno ocenjevanje ter prikaz stanja odprtosti lokala. \\
+\texttt{slike/} & Fotografije, logotip in grafični elementi v formatih WebP in SVG. \\
+\texttt{pisave/} & Lokalne pisave Anton in Manrope ter pripadajoče licence. \\
+\texttt{.github/workflows/} & Konfiguracija avtomatizirane objave GitHub Pages v datoteki \texttt{pages.yml}. \\
+\texttt{.gitignore} & Izključitev sistemskih, začasnih in pomožnih LaTeX datotek. \\
+\texttt{README.md} & Predstavitev projekta in povezava do spletne strani. \\
+\texttt{FUNKCIONALNOSTI.md} & Seznam načrtovanih funkcionalnosti iz prejšnje naloge. \\
+\texttt{dokumentacija/} & Izvorna LaTeX dokumentacija, PDF in posnetki zaslona. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Strani in navigacija}
+Vse strani uporabljajo enotno glavo, nogo ter relativne povezave do drugih strani. S klikom na logotip se obiskovalec vrne na začetno stran. Glavni meni omogoča dostop do strani Domov, O nas, Ponudba, Galerija, Dogodki in Kontakt. Poseben gumb vodi na stran Rezervacija.
+
+\begin{table}[H]
+\centering
+\caption{Pregled HTML strani}
+\begin{tabularx}{\linewidth}{@{}p{.29\linewidth}Y@{}}
+\toprule
+\textbf{Datoteka} & \textbf{Vsebina in povezave} \\
+\midrule
+\texttt{index.html} & Predstavitev, diaprojekcija, povezave do treh kategorij ponudbe, akcije in prikaz ocenjevanja. \\
+\texttt{o-nas.html} & Zgodba lokala ter povezavi do jedilnika in ponudbe piv. \\
+\texttt{ponudba.html} & Jedilnik s kategorijami, fotografijami, opisi, cenami in oznakami alergenov. \\
+\texttt{piva.html} & Predstavitev hišnih in drugih lokalnih piv s cenami in lastnostmi. \\
+\texttt{pijace.html} & Cenik brezalkoholnih pijač, toplih napitkov in vin. \\
+\texttt{galerija.html} & Fotografije hrane, pijače in lokala z možnostjo povečave. \\
+\texttt{dogodki.html} & Pregled preteklih dogodkov in povezava na Facebook. \\
+\texttt{kontakt.html} & Kontaktni podatki, urniki in vdelan zemljevid. \\
+\texttt{rezervacija.html} & Demonstracijski obrazec za vnos podatkov o rezervaciji. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Strani ponudbe so dodatno povezane z zavihki Hrana, Piva in Ostale pijače. Na strani s hrano so bližnjice do posameznih skupin jedi izvedene s povezavami do identifikatorjev odsekov na isti strani.
+
+\subsection{Uporabljene tehnologije in orodja}
+\begin{itemize}
+  \item \textbf{HTML5:} struktura dokumentov, navigacija, slike, tabele, obrazec in vdelava zemljevida.
+  \item \textbf{CSS3:} skupna zunanja datoteka, postavitve Flexbox in Grid, temna barvna paleta z zlatimi poudarki, lokalne pisave ter medijske poizvedbe za različne širine zaslonov. Galerija uporablja večstolpčno postavitev.
+  \item \textbf{JavaScript:} razredni prehodi za postopen prikaz vsebine ob pomikanju, prikaz uporabnikove izbire ocene ter izračun odprtosti lokala iz vpisanega tedenskega urnika in časa v časovnem pasu Europe/Ljubljana.
+  \item \textbf{Git in GitHub:} sledenje spremembam, delo v ločenih vejah in skupni repozitorij.
+  \item \textbf{GitHub Actions in GitHub Pages:} priprava statičnih datotek in načrtovana samodejna objava ob spremembah na veji \texttt{main}.
+  \item \textbf{LaTeX in Overleaf:} priprava tehnične in uporabniške dokumentacije ter PDF dokumenta.
+\end{itemize}
+
+Interaktivna povečava fotografij v galeriji uporablja atribut \texttt{popover} v HTML. Domača diaprojekcija je izvedena s CSS in elementi za izbiro položaja ter premor. Za vsebino zemljevida je potrebna internetna povezava do zunanje storitve Google Maps.
+
+\subsection{Lokalni zagon spletne strani}
+Za lokalni ogled zadostuje sodoben spletni brskalnik. Za prenos repozitorija z Gitom je potreben nameščen Git in dostop do repozitorija.
+
+\begin{enumerate}
+  \item Uporabnik odpre Git Bash ali terminal.
+  \item Repozitorij prenese z naslednjima ukazoma:
+\begin{lstlisting}
+git clone https://github.com/zdominko/JashaBrewing-JZ.git
+cd JashaBrewing-JZ
+\end{lstlisting}
+  \item V preneseni mapi odpre datoteko \texttt{index.html} v spletnem brskalniku. Na Windows je to mogoče tudi z ukazom \texttt{start index.html} v Git Bashu.
+  \item Če želi uporabiti lokalni HTTP strežnik in ima nameščen Python 3, lahko izvede \texttt{python -m http.server 8000} ter odpre \url{http://localhost:8000/}.
+\end{enumerate}
+
+Vse osnovne strani so statične, zato posebna namestitev odvisnosti, gradnja aplikacije ali podatkovne baze za lokalni ogled ni potrebna. Za zunanje povezave in zemljevid je potrebna internetna povezava.
+
+\section{Delo z Gitom in objava}
+\subsection{Razvojni postopek}
+Delo v skupnem repozitoriju poteka prek ukazne vrstice Git. Vsak član svoje spremembe pripravlja na svoji veji. Smiselni commiti imajo opisna sporočila, po opravljenem delu pa se veje združijo v \texttt{main}. Za pregled zgodovine se uporabi ukaz \texttt{git shortlog -sn --all}, za pregled vej pa \texttt{git branch -a}. Datoteka \texttt{.gitignore} izključuje med drugim \texttt{.DS\_Store}, \texttt{Thumbs.db}, mape urejevalnikov in pomožne LaTeX datoteke, kot so \texttt{.aux}, \texttt{.log} in \texttt{.toc}.
+
+\subsection{Priprava in preverjanje objave}
+Repozitorij: \repo
+
+Predvideni naslov objavljene spletne strani: \stran
+
+Konfiguracija \texttt{.github/workflows/pages.yml} je namenjena samodejni objavi ob vsakem pushu na vejo \texttt{main}, s tem tudi ob spremembah HTML datotek. Pri objavi se prenese vsebina repozitorija, pripravijo HTML datoteke in mape \texttt{css}, \texttt{js}, \texttt{slike} ter \texttt{pisave}, nato se pripravljene datoteke naložijo kot artefakt in objavijo prek GitHub Pages.
+
+V nastavitvah repozitorija se kot vir objave izbere GitHub Actions. Po združitvi sprememb na \texttt{main} je treba v zavihku Actions preveriti uspešno izvedbo in odpreti objavljeno stran. Nato se z manjšo vidno spremembo HTML datoteke, commitom in ponovnim pushom preveri, ali se sprememba pojavi na objavljeni strani.
+
+% Po dejanskem uspešnem testu dopolnita naslednji odstavek z rezultatom.
+\textbf{Stanje preverjanja:} uspešna javna objava in samodejna posodobitev v času priprave te različice dokumentacije še nista potrjeni. Pred oddajo je treba izvesti opisani preizkus in zapisati njegov dejanski rezultat.
+
+\clearpage
+\section{Pregled realiziranih funkcionalnosti}
+Pregled temelji na seznamu funkcionalnosti iz naloge 6 in pregledu izvorne kode. Ne predstavlja neodvisne potrditve pravilnosti podatkov o lokalu ali rezultata preizkusa v brskalniku.
+
+\begin{table}[H]
+\centering
+\caption{Primerjava načrtovanih in realiziranih funkcionalnosti}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.09\linewidth}p{.28\linewidth}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Funkcionalnost} & \textbf{Realizacija v spletni strani} \\
+\midrule
+F01 & Domača stran & Predstavitev lokala in izpostavljena ponudba. \\
+F02 & Navigacija & Skupni meni in relativne povezave. \\
+F03 & Pregled jedilnika & Prikaz ponudbe hrane na ločeni strani. \\
+F04 & Kategorije jedi & Bližnjice do skupin jedi v jedilniku. \\
+F05 & Podrobnosti jedi & Imena, opisi, sestavine in fotografije pri predstavljenih jedeh. \\
+F06 & Pregled cen & Cene hrane, piv in ostalih pijač. \\
+F07 & Predstavitev piva & Štiri hišna piva, vrste in deleži alkohola; dodatni lokalni pivi. \\
+F08 & Druge pijače & Ločeni ceniki glede na vrsto pijače. \\
+F09 & Alergeni & Številčne oznake pri delu ponudbe; razlago in pravilnost podatkov je treba potrditi pri lokalu. \\
+F10 & Predstavitev podjetja & Stran O nas z zgodbo in konceptom lokala. \\
+F11 & Delovni čas & Tedenska urnika ter izračun odprtosti po urniku. \\
+F12 & Lokacija & Vdelan zemljevid na strani Kontakt. \\
+F13 & Kontaktni podatki & Naslov in povezavi za telefon ter e-pošto. \\
+F14 & Galerija & Fotografije z možnostjo povečave. \\
+F15 & Družbena omrežja & Povezavi do Facebooka in Instagrama. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dodatno so prikazani pretekli dogodki, tedenske akcije, vizualna izbira ocene in demonstracijski obrazec za rezervacijo. Pri ocenjevanju se izbira ne shrani in se ne pošlje na strežnik. Tudi rezervacijski obrazec nima implementiranega pošiljanja podatkov ali potrjevanja rezervacije.
+
+\clearpage
+\section{Navodila za uporabo in posnetki zaslona}
+Uporabnik po odprtju spletne strani uporablja glavni meni na vrhu strani. Za ponovni dostop do domače strani klikne na logotip ali povezavo Domov. Kontaktni podatki so dostopni tudi v nogi. V nadaljevanju je opisana uporaba vsake strani posebej.
+
+\subsection{Domača stran}
+Na začetni strani (slika~\ref{fig:domov}) uporabnik vidi predstavitev lokala in diaprojekcijo fotografij. S kontrolami diaprojekcije lahko izbere položaj in ustavi samodejno menjavanje. S klikom na eno izmed kartic Hrana, Piva ali Ostale pijače preide na ustrezno ponudbo.
+
+Nižje na strani so prikazane tedenske akcije, ki vodijo do jedilnika oziroma piv. Uporabnik lahko izbere vizualno oceno od 1 do 5, ki se prikaže v trenutnem pogledu, vendar se ne shrani.
+
+\posnetek{domov}{Domača stran spletnega mesta Jasha Brewing.}{fig:domov}
+
+\clearpage
+\subsection{O nas}
+S klikom na O nas uporabnik odpre predstavitev zgodbe in koncepta pivnice (slika~\ref{fig:onas}). Na strani so besedilo o lokalu, fotografiji notranjosti in hrane ter predstavitev piv in kulinarike.
+
+Gumb Spoznaj vsa piva vodi na stran s ponudbo piv, gumb Poglej jedilnik pa na ponudbo hrane.
+
+\posnetek{o-nas}{Stran O nas s predstavitvijo pivnice.}{fig:onas}
+
+\clearpage
+\subsection{Ponudba hrane}
+S klikom na Ponudba ali Hrana se prikaže jedilnik (slika~\ref{fig:hrana}). Uporabnik se lahko s klikom na bližnjice premakne med skupinami Smash burgerji, Burgerji, Glavne jedi, Prigrizki, Solate, Sladice in Dodatki.
+
+Pri jedeh so prikazani imena, cene, opisi sestavin ter fotografije in oznake alergenov pri delu ponudbe. Za zanesljivo razlago označenih alergenov in aktualne informacije se mora obiskovalec obrniti na lokal. Prek zgornjih zavihkov lahko preide še na ponudbo piv in ostalih pijač.
+
+\posnetek{ponudba}{Stran ponudbe hrane s kategorijami in jedilnikom.}{fig:hrana}
+
+\clearpage
+\subsection{Ponudba piv}
+Z izbiro zavihka Piva obiskovalec odpre ponudbo piv (slika~\ref{fig:piva}). Na strani so predstavljena štiri hišna piva: Meduza, Vrag, Trol in Kokout. Ob posameznem pivu so navedeni vrsta, delež alkohola, pivovarna, oznake alergenov ter cene glede na količino.
+
+Poleg hišnih piv sta predstavljeni še lokalni pivi Franci in Woo. Uporabnik se lahko z zavihki vrne na hrano ali izbere ostale pijače.
+
+\posnetek{piva}{Stran s cenikom in predstavitvijo piv.}{fig:piva}
+
+\clearpage
+\subsection{Ponudba ostalih pijač}
+S klikom na Ostale pijače se prikaže cenik drugih pijač (slika~\ref{fig:pijace}). Ponudba je razdeljena na brezalkoholne pijače, tople napitke in vino. Ob posameznih postavkah so navedene cene ter količine, kjer so predvidene.
+
+Obiskovalec lahko preprosto preveri ponudbo in se prek zavihkov premakne na hrano ali piva.
+
+\posnetek{pijace}{Stran s cenikom ostalih pijač.}{fig:pijace}
+
+\clearpage
+\subsection{Galerija}
+Povezava Galerija odpre stran s fotografijami hrane, pijače in notranjosti lokala (slika~\ref{fig:galerija}). Fotografije so postavljene v več stolpcev, pri čemer se število stolpcev prilagaja širini zaslona.
+
+Uporabnik lahko klikne fotografijo in si jo ogleda povečano. Povečani prikaz zapre z gumbom za zapiranje.
+
+\posnetek{galerija}{Galerija fotografij Jasha Brewing.}{fig:galerija}
+
+\clearpage
+\subsection{Dogodki}
+Na strani Dogodki so predstavljeni pretekli dogodki z datumom, imenom in kratkim opisom (slika~\ref{fig:dogodki}). Med njimi so reggae večer, poletni pub kviz in odprtje pivovarne ter pivnice.
+
+Za nove napovedi lahko obiskovalec uporabi povezavo Nove napovedi na Facebooku. Spletna stran nima lastnega sistema za prijavo na dogodke.
+
+\posnetek{dogodki}{Stran s pregledom preteklih dogodkov.}{fig:dogodki}
+
+\clearpage
+\subsection{Kontakt}
+Na strani Kontakt (slika~\ref{fig:kontakt}) obiskovalec najde naslov lokala, telefonsko številko, e-poštni naslov, tedenski odpiralni čas in delovni čas kuhinje.
+
+Povezava s telefonsko številko odpre združljivo aplikacijo za klicanje, e-poštna povezava pa poštni program. JavaScript prikazuje stanje odprtosti na podlagi vpisanega urnika, ne na podlagi podatkov v živo. Vdelan zemljevid omogoča ogled lokacije, če je zunanja storitev dosegljiva.
+
+\posnetek{kontakt}{Kontaktni podatki, urniki in zemljevid lokacije.}{fig:kontakt}
+
+\clearpage
+\subsection{Rezervacija mize}
+Obiskovalec prek gumba Rezervacija dostopa do demonstracijskega obrazca (slika~\ref{fig:rezervacija}). V obrazec lahko vnese ime in priimek, telefonsko številko, e-poštni naslov, datum in uro prihoda ter število oseb. Na voljo je tudi polje za posebne želje glede mize.
+
+Gumb Rezerviraj mizo v pregledani različici ni povezan z mehanizmom za oddajo obrazca. Vneseni podatki se ne pošljejo lokalu in rezervacija ni potrjena. Za dejansko rezervacijo je treba uporabiti kontaktne podatke lokala.
+
+\posnetek{rezervacija}{Demonstracijski obrazec za rezervacijo mize.}{fig:rezervacija}
+
+\clearpage
+\section{Zaključek}
+V okviru naloge sva na osnovi žičnih modelov in seznama predvidenih funkcionalnosti izdelala devet povezanih HTML strani za predstavitev lokala Jasha Brewing. Skupno oblikovanje omogoča enoten videz, prilagodljive postavitve in pregledno navigacijo. Uporaba JavaScripta dopolnjuje statične vsebine z izbranimi interaktivnimi elementi.
+
+Za objavljanje je pripravljen postopek prek GitHub Actions in GitHub Pages. Pred zaključkom naloge je treba potrditi uspešno objavo in samodejno posodabljanje strani, v dokumentacijo vključiti vse dejanske posnetke zaslona ter končni dokument dodati v repozitorij. V nadaljnjem razvoju bi lahko dodala strežniško obdelavo rezervacij in shranjevanje ocen ter dopolnila razlago alergenov.
+
+\end{document}
