@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Domov | Jasha Brewing</title>
+  <link rel="icon" href="slike/logo.webp">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/prikaz.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="okvir">
+      <a class="logo" href="index.html"><img src="slike/logo.webp" alt="Jasha Brewing – domov"></a>
+      <nav aria-label="Glavna navigacija">
+        <a href="index.html" aria-current="page">Domov</a>
+        <a href="o-nas.html">O nas</a>
+        <a href="ponudba.html">Ponudba</a>
+        <a href="galerija.html">Galerija</a>
+        <a href="dogodki.html">Dogodki</a>
+        <a href="kontakt.html">Kontakt</a>
+      </nav>
+      <a class="gumb" href="rezervacija.html"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM3 10h18M8 3v4m8-4v4M8 14h.1m3.9 0h.1m3.9 0h.1M8 17.5h.1m3.9 0h.1"/></svg> Rezervacija</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="uvod" aria-label="Jasha Brewing" aria-roledescription="diaprojekcija">
+      <!-- Izbirni gumbi premaknejo zaporedje za eno fotografijo. -->
+      <input class="izbira" id="premik-1" name="premik" type="radio" aria-label="Prvi položaj diaprojekcije" checked>
+      <input class="izbira" id="premik-2" name="premik" type="radio" aria-label="Drugi položaj diaprojekcije">
+      <input class="izbira" id="premik-3" name="premik" type="radio" aria-label="Tretji položaj diaprojekcije">
+      <input class="izbira" id="premik-4" name="premik" type="radio" aria-label="Četrti položaj diaprojekcije">
+      <input class="izbira" type="checkbox" id="premor" aria-label="Začasno ustavi samodejno menjavanje slik">
+
+      <div class="diapozitivi" aria-hidden="true">
+        <div class="diapozitiv"><img src="slike/kozarec.webp" alt="" fetchpriority="high"></div>
+        <div class="diapozitiv"><img src="slike/pogled-s-pulta.webp" alt=""></div>
+        <div class="diapozitiv"><img src="slike/sirov-preliv.webp" alt=""></div>
+        <div class="diapozitiv"><img src="slike/tocenje.webp" alt=""></div>
+      </div>
+      <div class="napis">
+        <img src="slike/hmelj.svg" alt="">
+        <h1>Jasha Brewing</h1>
+        <p>Pivovarna in pivnica v Murski Soboti</p>
+      </div>
+
+      <div class="puscice">
+        <div class="par">
+          <label class="prejsnja" for="premik-4" title="Prejšnja fotografija"><span>Prejšnja fotografija</span></label>
+          <label class="naslednja" for="premik-2" title="Naslednja fotografija"><span>Naslednja fotografija</span></label>
+        </div>
+        <div class="par">
+          <label class="prejsnja" for="premik-1" title="Prejšnja fotografija"><span>Prejšnja fotografija</span></label>
+          <label class="naslednja" for="premik-3" title="Naslednja fotografija"><span>Naslednja fotografija</span></label>
+        </div>
+        <div class="par">
+          <label class="prejsnja" for="premik-2" title="Prejšnja fotografija"><span>Prejšnja fotografija</span></label>
+          <label class="naslednja" for="premik-4" title="Naslednja fotografija"><span>Naslednja fotografija</span></label>
+        </div>
+        <div class="par">
+          <label class="prejsnja" for="premik-3" title="Prejšnja fotografija"><span>Prejšnja fotografija</span></label>
+          <label class="naslednja" for="premik-1" title="Naslednja fotografija"><span>Naslednja fotografija</span></label>
+        </div>
+      </div>
+    </section>
+    <section class="okvir izbor">
+      <h2 class="naslov">Naša ponudba</h2>
+      <div class="skupine">
+        <a href="ponudba.html">
+          <img src="slike/hrana.webp" alt="">
+          <h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c0-9 18-9 18 0ZM2 14l4-1.5L10 15l4-2.5 4 1.5 4-1M3 17h18q0 4-4 4H7q-4 0-4-4ZM9 7h.1M12 6h.1M15 7h.1"/></svg> Hrana</h3>
+        </a>
+        <a href="piva.html">
+          <img src="slike/piva.webp" alt="">
+          <h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v11q0 2 2 2h10q1 0 1-2V8M17 10h2q3 0 3 3v2q0 3-5 3M8 12v6M13 12v6M4 9C1 8 1 4 5 4Q7 0 11 3Q15 1 16 4C21 4 20 9 17 9H4Z"/></svg> Piva</h3>
+        </a>
+        <a href="pijace.html">
+          <img src="slike/pijace.webp" alt="">
+          <h3><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-2 15H7ZM6 12q3-2 6 0t6 0M12 15l4-12 5-1M5 10a4 4 0 1 1 5-4"/></svg> Ostale pijače</h3>
+        </a>
+      </div>
+    </section>
+
+    <section class="okvir akcije" aria-labelledby="tedenske-akcije">
+      <h2 class="naslov" id="tedenske-akcije">Tedenske akcije</h2>
+      <div class="tedenski-par">
+        <a class="akcija" href="ponudba.html#smash-burgerji">
+          <img src="slike/burgerji.webp" alt="" loading="lazy">
+          <div>
+            <p>Vsak torek</p>
+            <h3><strong>10 %</strong> popusta<br>na burgerje</h3>
+          </div>
+        </a>
+        <a class="akcija" href="piva.html">
+          <img src="slike/tocenje.webp" alt="" loading="lazy">
+          <div>
+            <p>Vsak četrtek · 17.00–19.00</p>
+            <h3>Veliko pivo <strong>3,70 €</strong><br>Malo pivo <strong>3,00 €</strong></h3>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="okvir ocena" aria-labelledby="ocena-naslov">
+      <h2 class="naslov" id="ocena-naslov">Ocena gostov</h2>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+        <symbol id="burger" viewBox="0 0 64 56">
+          <path d="M5 21C5 10 16 3 32 3s27 7 27 18q0 2-2 2H7q-2 0-2-2Z"/>
+          <path d="m19 14 2-1m9-4 2 1m10 3 2 1m-15 3 2-1" fill="none" stroke="var(--sezam)" stroke-width="2.6"/>
+          <path d="M5 29q4-3 9 0t9 0 9 0 9 0 9 0 9 0" fill="none" stroke-width="3.5"/>
+          <rect x="4" y="34" width="56" height="7" rx="3.5"/>
+          <path d="M7 46h50q-1 7-9 7H16q-8 0-9-7Z"/>
+        </symbol>
+      </svg>
+      <div class="burgerji" role="radiogroup" aria-labelledby="ocena-naslov">
+        <label>
+          <input type="radio" name="ocena" value="1" aria-label="1 od 5" autocomplete="off">
+          <svg aria-hidden="true" viewBox="0 0 64 56"><use href="#burger"/></svg>
+        </label>
+        <label>
+          <input type="radio" name="ocena" value="2" aria-label="2 od 5" autocomplete="off">
+          <svg aria-hidden="true" viewBox="0 0 64 56"><use href="#burger"/></svg>
+        </label>
+        <label>
+          <input type="radio" name="ocena" value="3" aria-label="3 od 5" autocomplete="off">
+          <svg aria-hidden="true" viewBox="0 0 64 56"><use href="#burger"/></svg>
+        </label>
+        <label>
+          <input type="radio" name="ocena" value="4" aria-label="4 od 5" autocomplete="off">
+          <svg aria-hidden="true" viewBox="0 0 64 56"><use href="#burger"/></svg>
+        </label>
+        <label>
+          <input type="radio" name="ocena" value="5" aria-label="5 od 5" autocomplete="off">
+          <svg aria-hidden="true" viewBox="0 0 64 56"><use href="#burger"/></svg>
+        </label>
+      </div>
+      <p class="moja-ocena" role="status">Kako ti je bilo pri nas?</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="okvir">
+      <div class="stiki">
+        <a href="kontakt.html#lokacija"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 9.5a8 8 0 1 1 16 0C20 14 12 22 12 22ZM15 9.5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Plese 2, Murska Sobota</a>
+        <a href="tel:+38641922666"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h-2A2 2 0 0 0 2.6 5C3 13 11 21 19 21.4a2 2 0 0 0 2-2v-3a1 1 0 0 0-.8-1l-4.3-1-2.2 2a16 16 0 0 1-6-6l2-2.2-1.6-4A1.7 1.7 0 0 0 6.5 3Z"/></svg> 041 922 666</a>
+        <a href="mailto:info@jashabrewing.com"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM3 6l9 7 9-7"/></svg> info@jashabrewing.com</a>
+      </div>
+      <div class="omrezja">
+        <a href="https://www.facebook.com/JashaBrewing/" aria-label="Facebook"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM13 21v-8h3l.5-3H13V8q0-2 3.2-1.6M10 13h3M10 10h3"/></svg></a>
+        <a href="https://www.instagram.com/jashabrewing/" aria-label="Instagram"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM17.5 6.5h.1"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
